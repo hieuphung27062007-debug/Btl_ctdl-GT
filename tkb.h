@@ -1,4 +1,3 @@
-// Cấu trúc dữ liệu dùng chung và phần đọc CSV
 #pragma once
 #include <algorithm>
 #include <fstream>
