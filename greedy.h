@@ -1,4 +1,4 @@
-// Phần của Trâm: thuật toán tham lam, tra cứu lịch, giải thích buổi còn thiếu
+// thuật toán tham lam, tra cứu lịch, giải thích buổi còn thiếu
 #pragma once
 #include "tkb.h"
 
