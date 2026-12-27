@@ -1,3 +1,4 @@
+// ######## [QUANG] PHAN PHU TRACH: Nguyen Huy Quang (A53000) - Quay lui, doi chieu witness ########
 // Doc tep CSV. Luu y: <fstream> la phan DUY NHAT ngoai noi dung Lec1 va Lec6.
 #include "du_lieu.h"
 

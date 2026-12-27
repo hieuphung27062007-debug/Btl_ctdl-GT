@@ -1,3 +1,4 @@
+// ######## [QUANG] PHAN PHU TRACH: Nguyen Huy Quang (A53000) - Quay lui, doi chieu witness ########
 // TONG HOP PHAN QUAY LUI - Nguyen Huy Quang (A53000)
 // Bien dich: g++ -std=c++17 -O2 tong_hop_quay_lui.cpp -o ql
 #include <fstream>

@@ -1,3 +1,4 @@
+// ######## [QUANG] PHAN PHU TRACH: Nguyen Huy Quang (A53000) - Quay lui, doi chieu witness ########
 // Chuong trinh chay phan Quay lui. Cach dung: quay_lui <thu_muc_du_lieu>
 #include "quay_lui.h"
 
