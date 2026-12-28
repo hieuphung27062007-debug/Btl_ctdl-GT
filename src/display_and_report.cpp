@@ -16,7 +16,7 @@ void printScheduleOverview(const ProblemData& data, const ScheduleResult& result
     std::cout << "Quay lui       : " << result.backtrack_count << "\n";
     std::cout << "Thoi gian (ms) : " << result.elapsed_ms << "\n";
     if (result.proved_infeasible) {
-        std::cout << "Ket luan       : VO NGHIEM (da kiem chung vet can)\n";
+        std::cout << "Ket luan       : VO NGHIEM (da duoc chung minh)\n";
     }
 }
 
