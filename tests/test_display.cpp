@@ -1,4 +1,3 @@
-// ######## [TRAM] PHAN PHU TRACH: Tran Ngoc Tram (A52868) - Kiem thu tra cuu ########
 // Chay tu thu muc goc cua du an.
 #include "data_loader.h"
 #include "display_and_report.h"
