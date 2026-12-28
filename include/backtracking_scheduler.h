@@ -1,3 +1,4 @@
+// ######## [QUANG] PHAN PHU TRACH: Nguyen Huy Quang (A53000) - Quay lui, doi chieu witness ########
 #ifndef TKB_BACKTRACKING_SCHEDULER_H
 #define TKB_BACKTRACKING_SCHEDULER_H
 
