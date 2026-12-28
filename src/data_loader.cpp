@@ -1,3 +1,4 @@
+// ######## [KHANH] PHAN PHU TRACH: Le Gia Khanh (A48572) - Du lieu, rang buoc, chuong trinh chinh ########
 #include "data_loader.h"
 
 #include <algorithm>

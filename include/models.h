@@ -1,3 +1,4 @@
+// ######## [KHANH] PHAN PHU TRACH: Le Gia Khanh (A48572) - Du lieu, rang buoc, chuong trinh chinh ########
 #ifndef TKB_MODELS_H
 #define TKB_MODELS_H
 

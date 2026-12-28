@@ -1,3 +1,4 @@
+// ######## [KHANH] PHAN PHU TRACH: Le Gia Khanh (A48572) - Du lieu, rang buoc, chuong trinh chinh ########
 // ============================================================================
 // BO KIEM THU TU DONG CHO MODULE data_loader & validator
 // Tac gia: Le Gia Khanh (Ma SV: a48572) - Truong nhom

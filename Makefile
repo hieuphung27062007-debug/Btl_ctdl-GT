@@ -16,7 +16,7 @@ TEST_SRCS := $(COMMON_SRCS) tests/test_loader_validator.cpp
 APP_BIN := $(BUILD_DIR)/tkb_app
 TEST_BIN := $(BUILD_DIR)/test_loader_validator
 
-.PHONY: all app test run clean
+.PHONY: all app test test_greedy test_improved run clean
 
 all: app test
 
@@ -29,6 +29,17 @@ app: $(BUILD_DIR)
 test: $(BUILD_DIR)
 	$(CXX) $(CXXFLAGS) $(TEST_SRCS) -o $(TEST_BIN)
 	./$(TEST_BIN)
+	$(CXX) $(CXXFLAGS) $(COMMON_SRCS) src/backtracking_scheduler.cpp tests/test_backtracking.cpp -o $(BUILD_DIR)/test_backtracking
+	./$(BUILD_DIR)/test_backtracking
+	$(MAKE) test_greedy test_improved
+
+test_greedy: $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(COMMON_SRCS) src/greedy_scheduler.cpp tests/test_greedy.cpp -o $(BUILD_DIR)/test_greedy
+	./$(BUILD_DIR)/test_greedy
+
+test_improved: $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(COMMON_SRCS) src/improved_scheduler.cpp tests/test_improved.cpp -o $(BUILD_DIR)/test_improved
+	./$(BUILD_DIR)/test_improved
 
 run: app
 	./$(APP_BIN)

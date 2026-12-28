@@ -1,3 +1,4 @@
+// ######## [HIEU] PHAN PHU TRACH: Phung Minh Hieu (A53123) - Cai tien, so sanh thuc nghiem ########
 #ifndef TKB_IMPROVED_SCHEDULER_H
 #define TKB_IMPROVED_SCHEDULER_H
 

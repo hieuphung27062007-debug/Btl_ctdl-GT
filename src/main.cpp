@@ -1,3 +1,4 @@
+// ######## [KHANH] PHAN PHU TRACH: Le Gia Khanh (A48572) - Du lieu, rang buoc, chuong trinh chinh ########
 // ============================================================================
 // DE TAI 05 (05_TKB): SAP XEP THOI KHOA BIEU
 // Khung chuong trinh chinh (main.cpp)
@@ -162,6 +163,23 @@ void printLoadDiagnostics(const tkb::LoadResult& loaded) {
     }
 }
 
+void printFailureDetails(const tkb::ProblemData& data, const tkb::ScheduleResult& result) {
+    if (result.is_complete) {
+        return;
+    }
+    if (result.proved_infeasible && result.schedule.empty()) {
+        auto nec = tkb::checkNecessaryConditions(data);
+        if (nec.definitely_infeasible && !nec.reasons.empty()) {
+            std::cout << "Ly do vo nghiem (kiem tra dieu kien can):\n";
+            for (const auto& reason : nec.reasons) {
+                std::cout << "  * " << reason << "\n";
+            }
+            return;
+        }
+    }
+    tkb::printUnscheduledReport(data, result);
+}
+
 bool loadDatasetInteractive(tkb::ProblemData& current_data, bool& has_data) {
     std::vector<std::string> dirs;
     auto builtin = tkb::discoverDatasetDirectories("05_TKB");
@@ -221,7 +239,8 @@ int runCliMode(int argc, char* argv[]) {
             << "  tkb_app                              Chay che do menu tuong tac\n"
             << "  tkb_app --inspect <dataset_dir>      Doc, chuan hoa va phan tich bo du lieu\n"
             << "  tkb_app --validate <dir> <csv_path>  Kiem tra mot tep lich CSV tren bo du lieu\n"
-            << "  tkb_app --check-all <root_dir>       Nap & kiem tra witness.csv toan bo thu muc\n";
+            << "  tkb_app --check-all <root_dir>       Nap & kiem tra witness.csv toan bo thu muc\n"
+            << "  tkb_app --algo <greedy|backtracking|improved> <dataset_dir>\n";
         return 0;
     }
 
@@ -301,6 +320,34 @@ int runCliMode(int argc, char* argv[]) {
         return all_ok ? 0 : 1;
     }
 
+    if (cmd == "--algo" && argc >= 4) {
+        const std::string algo = argv[2];
+        if (algo != "greedy" && algo != "backtracking" && algo != "improved") {
+            std::cerr << "Thuat toan phai la: greedy, backtracking hoac improved.\n";
+            return 1;
+        }
+        auto loaded = tkb::loadProblemFromDirectory(argv[3]);
+        printLoadDiagnostics(loaded);
+        if (!loaded.ok) {
+            return 1;
+        }
+        const tkb::ScheduleResult result =
+            algo == "greedy"       ? tkb::runGreedyScheduler(loaded.data)
+            : algo == "backtracking" ? tkb::runBacktrackingScheduler(loaded.data)
+                                     : tkb::runImprovedScheduler(loaded.data);
+        tkb::printScheduleOverview(loaded.data, result);
+        if (!result.schedule.empty()) {
+            tkb::printScheduleByClass(loaded.data, result.schedule);
+        }
+        if (!result.is_complete) {
+            printFailureDetails(loaded.data, result);
+        }
+        if (result.is_complete && result.is_valid) {
+            return 0;
+        }
+        return result.proved_infeasible ? 3 : 2;
+    }
+
     std::cerr << "Tham so khong hop le. Dung '--help' de xem huong dan.\n";
     return 1;
 }
@@ -346,7 +393,7 @@ int main(int argc, char* argv[]) {
         std::cout << " 6. Luong ket hop: Tham lam -> Neu ket thi chay Quay lui (Yeu cau c)\n";
         std::cout << " 7. Tra cuu & hien thi lich theo Lop / GV / Phong (Tran Ngoc Tram)\n";
         std::cout << " 8. Kiem chung tep lich CSV (vd: witness.csv) bang module validator\n";
-        std::cout << " 9. Chay Benchmark so sanh 3 thuat toan tren bo 10, 20, 30 (Phung Minh Hieu)\n";
+        std::cout << " 9. Chay Benchmark so sanh 3 thuat toan (10, 20, 30, trap, custom)\n";
         std::cout << " 0. Thoat chuong trinh\n";
         printSeparator('-');
         std::cout << "Chon chuc nang (0-9): ";
@@ -388,7 +435,7 @@ int main(int argc, char* argv[]) {
                 has_result = true;
                 tkb::printScheduleOverview(current_data, last_result);
                 if (!last_result.is_complete) {
-                    tkb::printUnscheduledReport(current_data, last_result);
+                    printFailureDetails(current_data, last_result);
                 }
                 break;
             }
@@ -398,7 +445,7 @@ int main(int argc, char* argv[]) {
                 has_result = true;
                 tkb::printScheduleOverview(current_data, last_result);
                 if (!last_result.is_complete) {
-                    tkb::printUnscheduledReport(current_data, last_result);
+                    printFailureDetails(current_data, last_result);
                 }
                 break;
             }
@@ -408,7 +455,7 @@ int main(int argc, char* argv[]) {
                 has_result = true;
                 tkb::printScheduleOverview(current_data, last_result);
                 if (!last_result.is_complete) {
-                    tkb::printUnscheduledReport(current_data, last_result);
+                    printFailureDetails(current_data, last_result);
                 }
                 break;
             }
@@ -423,10 +470,13 @@ int main(int argc, char* argv[]) {
                 } else {
                     std::cout << "\n-> Tham lam bi ket (" << greedy_res.unscheduled_sessions.size()
                               << " buoi thieu). Khong ket luan vo nghiem voi Greedy!\n";
-                    tkb::printUnscheduledReport(current_data, greedy_res);
+                    printFailureDetails(current_data, greedy_res);
                     std::cout << "\n[Buoc 2] Chuyen sang Quay lui (Backtracking) de kiem chung...\n";
                     auto bt_res = tkb::runBacktrackingScheduler(current_data);
                     tkb::printScheduleOverview(current_data, bt_res);
+                    if (!bt_res.is_complete) {
+                        printFailureDetails(current_data, bt_res);
+                    }
                     last_result = std::move(bt_res);
                 }
                 has_result = true;
@@ -499,9 +549,12 @@ int main(int argc, char* argv[]) {
                 std::vector<std::string> bench_dirs = {
                     "05_TKB/10",
                     "05_TKB/20",
-                    "05_TKB/30"
+                    "05_TKB/30",
+                    "05_TKB/trap",
+                    "tests/custom_tests/multi_trap",
+                    "tests/custom_tests/late_constraint"
                 };
-                auto rows = tkb::runBenchmarkSuite(bench_dirs, 1);
+                auto rows = tkb::runBenchmarkSuite(bench_dirs, 20);
                 tkb::printBenchmarkTable(rows);
                 break;
             }
